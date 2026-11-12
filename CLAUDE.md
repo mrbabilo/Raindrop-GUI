@@ -817,3 +817,7 @@ réellement écrit le commit** — jamais un nom figé :
 ⚠️ Ce dépôt est travaillé avec **plusieurs modèles**, dont GLM via `glm.sh`
 (route Claude Code vers l'API z.ai : le modèle *actif* est GLM, quel que soit
 l'alias `sonnet`/`opus` affiché). Vérifier quel modèle tourne avant de signer.
+
+## Skills
+
+Les skills à utiliser dans ce dépôt, et quand, sont listés dans la section « Skills à utiliser » de `AGENTS.md`.

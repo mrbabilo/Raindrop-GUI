@@ -823,7 +823,7 @@ l'alias `sonnet`/`opus` affiché). Vérifier quel modèle tourne avant de signer
 
 Contexte global, valable pour tous les projets de David :
 
-- OpenCode est l'agent principal : 6 serveurs MCP globaux (context7, deepwiki, github — auth PAT via variable d'environnement, playwright, chrome-devtools, notion) et 18 skills globaux dans ~/.agents/skills. Les conventions de ce projet priment sur les skills génériques.
+- OpenCode est l'agent principal : 6 serveurs MCP globaux (context7, deepwiki, github — auth PAT via variable d'environnement, playwright, chrome-devtools, notion) et 24 skills globaux dans ~/.agents/skills (usage dans ce projet : section « Skills à utiliser »). Les conventions de ce projet priment sur les skills génériques.
 - Préférences : travail en français ; recommandations vérifiées (installations, étoiles, réputation de la source, scans de sécurité) avant d'installer un outil ; jamais de secret en clair dans les fichiers de config (variables d'environnement uniquement, syntaxe {env:VAR}) ; diagnostic de la cause avant de corriger.
 - GitHub : compte mrbabilo. Clones locaux : /Volumes/BABILODONNEES/GitHub.
 - Mémoire complète : page Notion « Mémoire agent — OpenCode (David) » — https://app.notion.com/p/4149fa0959e381cd944dfe54e3838b9d
@@ -833,3 +833,13 @@ Contexte global, valable pour tous les projets de David :
 - Tests : Vitest + @testing-library (unitaires), @playwright/test (UI, scripts test:ui:*).
 - Sidecar Node (Hono) intégrant @modelcontextprotocol/sdk et @kud/mcp-raindrop-io : l'app pilote Raindrop.io via MCP — ne pas casser ce contrat.
 - Scripts npm clés : dev, build:front, build:sidecar, tauri:build, test, typecheck.
+
+## Skills à utiliser
+
+Noms des skills : OpenCode les lit dans `~/.agents/skills`. Claude Code les voit dans `~/.claude/skills`, sauf `brainstorming`, `writing-plans`, `test-driven-development` et `systematic-debugging`, qu'il appelle `superpowers:<nom>`. « Claude Code seul » marque un skill de plugin absent d'OpenCode. Les règles de ce fichier priment sur celles d'un skill.
+
+- Méthode : `brainstorming` avant une fonction nouvelle, `writing-plans` avant un chantier en plusieurs étapes, `systematic-debugging` avant de corriger un bug, `test-driven-development` pour le code couvert par des tests. La spec et les plans vivent dans `docs/superpowers/`.
+- `vercel-react-best-practices` : composants et hooks React du webview (`src/`).
+- `modern-web-guidance` : avant d'écrire ou de modifier le HTML ou le CSS du webview : `DISABLE_TELEMETRY=1 npx -y modern-web-guidance@latest search "<2 à 5 mots>"`, puis `retrieve "<id>"` (la variable coupe la télémétrie envoyée à Google). Pas pour les API `chrome.*`, le build ni les tests.
+- `browser-testing-with-devtools` : vérifier l'interface servie par Vite dans un navigateur (console, DOM, réseau).
+- `accessibility` : clavier, signalétique et lecteur d'écran.
