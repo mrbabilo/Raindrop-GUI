@@ -61,7 +61,7 @@ la généralisation de la charte et la recette native complète restent ouvertes
 ## Construire l'application
 
 Prérequis de développement : Node ≥ 20, npm, Rust/Cargo et outils de compilation
-macOS. Installer les dépendances avec `npm ci`. Conventions : [CLAUDE.md](CLAUDE.md)
+macOS. Installer les dépendances avec `npm ci`. Conventions : [AGENTS.md](AGENTS.md)
 et [spec produit](docs/superpowers/specs/2026-09-15-raindrop-gui-design.md).
 
 ```bash

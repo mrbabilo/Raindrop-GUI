@@ -810,12 +810,12 @@ Travailler sur `main`. **Pousser uniquement quand l'utilisateur le demande.**
 Terminer les messages de commit par un trailer nommant le **modèle qui a
 réellement écrit le commit** — jamais un nom figé :
 
-- Codex : `Co-Authored-By: Codex Opus 5 <noreply@anthropic.com>`
-  (ou `Codex Sonnet 5`, `Codex Haiku 4.5`… selon le modèle actif).
+- Claude : `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>`
+  (ou `Claude Sonnet 5`, `Claude Haiku 4.5`… selon le modèle actif).
 - GLM : `Co-Authored-By: GLM 5.3 <noreply@z.ai>`.
 
 ⚠️ Ce dépôt est travaillé avec **plusieurs modèles**, dont GLM via `glm.sh`
-(route Codex vers l'API z.ai : le modèle *actif* est GLM, quel que soit
+(route Claude Code vers l'API z.ai : le modèle *actif* est GLM, quel que soit
 l'alias `sonnet`/`opus` affiché). Vérifier quel modèle tourne avant de signer.
 
 
