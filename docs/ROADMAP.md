@@ -20,9 +20,9 @@ reprendre une tâche ; une case cochée ci-dessous ne signifie pas « publié »
 | Bibliothèque, Nettoyage, sauvegarde, lecture, vues sauvegardées | Socle implémenté ; historique dans CHANGELOG et Git |
 | Revérification des indéterminés | Implémentée, commit `6f155db` ; ne pas refaire |
 | Audit transversal | 13 constats documentés ; certains restent à confirmer dynamiquement |
-| Harnais navigateur | 88 tests réussis sur la branche courante, Chromium/WebKit, clair 1280×800 et sombre 960×600 |
+| Harnais navigateur | 92 tests réussis sur la branche courante, Chromium/WebKit, clair 1280×800 et sombre 960×600 |
 | Corrections de fiabilité | A02, A04, partie d’A08/A09 et doublons introuvables intégrés jusqu’à pre.22 |
-| Suite complète | 1 282 tests réussis sur la branche courante, aucun échec, 2 ignorés |
+| Suite complète | 1 283 tests réussis sur la branche courante, aucun échec, 2 ignorés |
 | Livraison native | pre.23 publiée : DMG et ZIP arm64, empreintes vérifiées, signature ad-hoc ; 73 tests Rust réussis, 2 ignorés |
 | Charte v2 | Première passe pilote incluse dans pre.22 ; sélection peinte, survols et pictogrammes diagnostiques publiés dans pre.23 ; revue utilisateur et généralisation restantes |
 
@@ -88,8 +88,9 @@ comparaison. Les captures actuelles ne sont pas des références pixel approuvé
   doublon ; validation Chromium/WebKit dans les quatre profils du harnais.
 - [x] **Doubler la couleur des diagnostics par une forme :** chaîne rompue,
   flèche coudée, point d’interrogation et copies superposées dans le Nettoyage,
-  la liste et la mosaïque ; noms accessibles hors libellé adjacent et tests
-  Chromium/WebKit dans les quatre profils.
+  la liste, la mosaïque et la fiche ; noms accessibles hors libellé adjacent et
+  tests Chromium/WebKit dans les quatre profils. La fiche nomme également la
+  nature du signet à côté de son glyphe.
 
 - [x] **A08, réglages :** dialogue nommé, focus initial/contenu/restitué, Échap exclusif, raccourcis globaux neutralisés et hauteur défilante bornée.
 - [x] **A09, défilement :** maintenir l’option active de la palette dans la zone visible.

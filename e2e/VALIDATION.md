@@ -1,3 +1,18 @@
+# Validation de la branche courante — 15 octobre 2026
+
+- **1 283 tests Vitest réussis**, 2 ignorés.
+- **92 tests navigateur réussis** sur Chromium/WebKit, clair 1280 × 800 et
+  sombre 960 × 600.
+- La fiche affiche le glyphe et le libellé de nature, puis le pictogramme du
+  diagnostic courant. Le scénario navigateur ouvre la fiche au clavier et
+  vérifie ensemble « Article » et « Doublon » dans les quatre profils.
+- Typechecks front, sidecar et UI, build front et contrôle de taille réussis.
+
+Ce complément est validé sur la branche courante après pre.23 ; il n’est pas
+encore inclus dans une nouvelle préversion publiée.
+
+---
+
 # Validation de v0.1.0-pre.23 — 15 octobre 2026
 
 - **1 282 tests Vitest réussis**, 2 ignorés ; clic simple, Maj-clic, peinture

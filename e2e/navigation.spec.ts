@@ -89,6 +89,18 @@ test("mosaïque : ouvrir un signet et revenir à la liste", async ({ page, openA
   await expect(page.getByTestId("row-1000")).toBeVisible();
 });
 
+test("la fiche reprend la nature et le diagnostic du signet", async ({ page, api, openApp }) => {
+  api.overrides.set("GET /api/analysis/etats", (route) => route.fulfill({
+    json: { etats: { "1000": "duplicate" } },
+  }));
+  await openApp();
+  await page.locator('main [data-index="0"]').focus();
+  await page.keyboard.press("Enter");
+  const signaux = page.getByTestId("detail-signaux");
+  await expect(signaux.locator('[data-nature="article"]')).toContainText("Article");
+  await expect(signaux.getByRole("img", { name: "Doublon" })).toHaveAttribute("data-diagnostic", "duplicate");
+});
+
 test("Nettoyage distingue une analyse absente de zéro problème", async ({ page, openApp }) => {
   await openApp();
   await page.getByRole("button", { name: "Nettoyage", exact: true }).click();

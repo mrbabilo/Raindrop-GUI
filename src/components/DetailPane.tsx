@@ -13,13 +13,14 @@ import { useUpdateRaindrop, useTrashRaindrop } from "../hooks/useMutations";
 import { RestaurationCorbeille } from "./DetailPane.corbeille";
 import { EditionClassement } from "./EditionClassement";
 import { Surlignages } from "./Surlignages";
-import { Glyphe } from "../design/glyphes";
+import { Glyphe, libelleNature } from "../design/glyphes";
 import { Etoile } from "../design/Etoile";
-import { CarreCollection, PiluleEtiquette } from "../design/Signaux";
+import { CarreCollection, IconeEtat, PiluleEtiquette } from "../design/Signaux";
 import type { Collection, RaindropItem } from "../../shared/types";
 import { depuisLesListes } from "../lib/cacheListes";
 import { nomIcone } from "../design/nomIcone";
 import { consommerEdition, surDemandeEdition } from "../lib/demandeEdition";
+import { useEtatsAnalyse } from "../hooks/useAnalysis";
 
 // Les champs éditables de la fiche (tags et emplacement viendront des Tasks
 // 9-11). Les surlignages sont lus directement dans `r.highlights` — déjà
@@ -73,6 +74,10 @@ export function DetailPane({ onFermer }: { onFermer?: () => void }) {
     placeholderData: () => (selectedRaindropId == null ? undefined : depuisLesListes(queryClient, selectedRaindropId)),
   });
   const arbre = useCollections().data ?? [];
+  // Même cache que la liste : la fiche reste cohérente avec le diagnostic
+  // visible au point d'ouverture, y compris depuis le Nettoyage. Désactivé
+  // sans sélection pour préserver le contrat « fiche vide = zéro requête ».
+  const etats = useEtatsAnalyse(selectedRaindropId != null).data;
   // Rien de sélectionné : la fiche ne demande RIEN (contrat de son test).
   const archives = useArchives({ enabled: selectedRaindropId != null }).data?.set;
   const archive = selectedRaindropId != null && archives?.has(selectedRaindropId) === true;
@@ -167,6 +172,7 @@ export function DetailPane({ onFermer }: { onFermer?: () => void }) {
     );
 
   const fil = chaine(arbre, r.collectionId);
+  const etat = etats?.get(r.id);
 
   return (
     <aside className={coque + " flex h-full flex-col gap-3 overflow-y-auto"}>
@@ -201,14 +207,22 @@ export function DetailPane({ onFermer }: { onFermer?: () => void }) {
       ) : (
         <h2 className="titre-fiche">{r.title}</h2>
       )}
-      {/* §2.1 + §7 : le glyphe précède l'URL dans le même filet secondaire ;
-          chasse fixe pour l'URL seule. Quiet, jamais un accent (§6). */}
+      {/* §2.1 + §5 : la fiche reprend les mêmes formes que la liste. La
+          nature est écrite en toutes lettres ; le diagnostic reste nommé par
+          IconeEtat pour ne jamais dépendre de sa couleur. */}
+      <div data-testid="detail-signaux" className="flex min-h-[18px] items-center gap-2 text-app-muted">
+        <span data-nature={r.type} className="flex items-center gap-1 text-xs">
+          <Glyphe type={r.type} />
+          <span>{libelleNature(r.type)}</span>
+        </span>
+        <IconeEtat etat={etat} />
+      </div>
+      {/* §7 : l'URL seule reste en chasse fixe. */}
       {/* `href` en http(s) SEULEMENT : l'URL d'un signet est une donnée, et un
           bookmarklet `javascript:` deviendrait du script DANS le webview qui
           porte le jeton local (audit du 2026-09-23 — même borne que les liens
           du mode lecture). Hors http(s), l'adresse se lit sans se suivre. */}
       <a className="flex items-center gap-1 text-app-muted" href={/^https?:\/\//i.test(r.url) ? r.url : undefined} target="_blank" rel="noreferrer">
-        <Glyphe type={r.type} />
         <span className="url truncate text-[11px]">{r.url}</span>
       </a>
       {champ("excerpt", 1)}

@@ -31,6 +31,7 @@ beforeEach(() => {
         raindrop({
           id: 1000,
           collectionId: 201,
+          type: "video",
           important: favori,
           // R8cP-1 : les highlights vivent dans l'item complet (normalisés par
           // le mapper sidecar) — la route dédiée /api/highlights est morte.
@@ -41,6 +42,7 @@ beforeEach(() => {
       );
     if (path === "/api/raindrops/2000")
       return Promise.resolve(raindrop({ id: 2000, title: "Second", collectionId: 101 }));
+    if (path === "/api/analysis/etats") return Promise.resolve({ etats: { "1000": "duplicate" } });
     // L'inventaire des archives (spec sélection §4.1) : 1000 est archivé,
     // 2000 ne l'est pas — deux états distincts à prouver.
     if (path === "/api/backup/archives") return Promise.resolve({ ids: [1000], octets: 42 });
@@ -94,6 +96,14 @@ describe("DetailPane", () => {
     renderDetail();
     expect(screen.getByText(/Sélectionnez un signet/i)).toBeInTheDocument();
     expect(getApi).not.toHaveBeenCalled(); // requêtes enabled:false tant que rien n'est sélectionné
+  });
+
+  it("affiche la nature et le diagnostic dans l'en-tête de la fiche", async () => {
+    renderDetail(<Preselect id={1000} />);
+    const signaux = await screen.findByTestId("detail-signaux");
+    expect(signaux.querySelector('[data-nature="video"]')).not.toBeNull();
+    expect(screen.getByText("Vidéo")).toBeInTheDocument();
+    expect(await screen.findByRole("img", { name: "Doublon" })).toHaveAttribute("data-diagnostic", "duplicate");
   });
 
   it("aperçu + édition inline (PATCH) + favori + corbeille + highlights mappés", async () => {

@@ -5,6 +5,20 @@ versionnement [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Ajouté
+
+- La fiche d’un signet affiche maintenant sa nature avec son pictogramme et
+  son libellé (lien, article, image, vidéo, document ou audio), ainsi que le
+  pictogramme de diagnostic courant lorsqu’il est invalide, redirigé, à
+  vérifier ou en doublon. Elle partage le cache d’analyse de la liste et ne
+  déclenche aucune requête tant qu’aucun signet n’est sélectionné.
+
+### Validation
+
+- 1 283 tests Vitest et 92 tests navigateur réussis. L’affichage conjoint de
+  la nature et du diagnostic dans la fiche est vérifié sur Chromium et WebKit,
+  dans les profils clair et sombre compact.
+
 ## [0.1.0-pre.23] — 2026-10-15
 
 [Release GitHub](https://github.com/mrbabilo/Raindrop-GUI/releases/tag/v0.1.0-pre.23)

@@ -96,7 +96,7 @@ export const useDuplicateGroups = () =>
  * se lit dans `useAnalysisStatus`, que le Nettoyage affiche honnêtement ; la
  * liste, elle, ne prétend rien.
  */
-export const useEtatsAnalyse = () =>
+export const useEtatsAnalyse = (enabled = true) =>
   useQuery({
     queryKey: ["analysis", "etats"],
     queryFn: async () => {
@@ -104,6 +104,7 @@ export const useEtatsAnalyse = () =>
       return new Map(Object.entries(r.etats).map(([id, e]) => [Number(id), e]));
     },
     staleTime: 60_000,
+    enabled,
   });
 
 /** Ce que rend le job dedupe du sidecar (`sidecar/trash/dedupe.ts`), arrivé

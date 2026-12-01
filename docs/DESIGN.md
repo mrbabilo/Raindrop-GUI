@@ -106,13 +106,17 @@ son glyphe, tracé selon §9 (SVG, trait 1,6–1,8, grille 15–16 px) et teint�
 | `document` | document | page à coin replié |
 | `audio` | onde | trois barres verticales de hauteurs inégales |
 
-Le glyphe se place **avant le domaine**, dans le même filet de texte secondaire,
-et partage sa couleur. Il ne prend ni fond, ni bordure, ni pilule : c'est une
-lettre de plus dans la ligne du domaine, pas un badge.
+Dans les lignes et les tuiles, le glyphe se place **avant le domaine**, dans le
+même filet de texte secondaire, et partage sa couleur. Dans la fiche, il forme
+sous le titre une ligne de signaux avec le libellé singulier de la nature et,
+si nécessaire, le pictogramme du diagnostic courant. L’adresse reste seule sur
+la ligne suivante afin de préserver sa lecture. Le glyphe ne prend ni fond, ni
+bordure, ni pilule.
 
 **Depuis le 2026-09-20, le glyphe est accompagné de son libellé en toutes
 lettres** (« Lien · exemple.com », « Vidéo · exemple.com ») en liste et en
-grille : une icône à deviner n'identifie pas — le nom de la nature se lit,
+grille, puis dans la fiche depuis le 2026-10-15 : une icône à deviner
+n'identifie pas — le nom de la nature se lit,
 il ne se reconnaît pas. Le libellé est singulier (la nature de *l'item*), là
 où les puces de §11 portent les catégories plurielles.
 
