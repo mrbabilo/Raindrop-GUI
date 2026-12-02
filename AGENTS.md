@@ -195,3 +195,11 @@ Noms des skills : OpenCode les lit dans `~/.agents/skills`. Claude Code les voit
 - `modern-web-guidance` : avant d'écrire ou de modifier le HTML ou le CSS du webview : `DISABLE_TELEMETRY=1 npx -y modern-web-guidance@latest search "<2 à 5 mots>"`, puis `retrieve "<id>"` (la variable coupe la télémétrie envoyée à Google). Pas pour les API `chrome.*`, le build ni les tests.
 - `browser-testing-with-devtools` : vérifier l'interface servie par Vite dans un navigateur (console, DOM, réseau).
 - `accessibility` : clavier, signalétique et lecteur d'écran.
+
+## Vérification
+
+- `npm run typecheck` puis `npm test` (UI : `npm run test:ui`).
+
+## Architecture
+
+<!-- une ligne par module : rôle, point d'entrée — tenue à jour via la commande /archi -->
