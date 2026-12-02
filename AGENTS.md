@@ -8,7 +8,7 @@ spec et les plans (`docs/superpowers/`) ; ce fichier n'en est que la carte.
 - **Raindrop-GUI** — GUI desktop macOS pour un compte Raindrop.io Pro
   (> 5 000 bookmarks) : navigation enrichie + nettoyage de bibliothèque
   (liens morts, doublons, redirections, non-taggés).
-- **Tauri 2** (shell minimal) + **sidecar Node/TypeScript** qui pilote
+- **Tauri 2** (shell minimal), **front React/TypeScript** (Vite, Tailwind 4) + **sidecar Node/TypeScript** qui pilote
   Raindrop.io via le serveur MCP `@kud/mcp-raindrop-io` épinglé, exposé au
   webview en API REST locale (127.0.0.1, auth Bearer éphémère).
 - **Périmètre verrouillé Phase 1** : pas d'IA (Stella/LLM → Phase 2, spec §12),
