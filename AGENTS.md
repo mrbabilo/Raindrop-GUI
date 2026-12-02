@@ -166,7 +166,7 @@ réellement écrit le commit** — jamais un nom figé :
   (ou `Claude Sonnet 5`, `Claude Haiku 4.5`… selon le modèle actif).
 - GLM : `Co-Authored-By: GLM 5.3 <noreply@z.ai>`.
 
-⚠️ Ce dépôt est travaillé avec **plusieurs modèles**, dont GLM via `glm.sh`
+⚠️ Ce dépôt est travaillé avec **plusieurs modèles**, dont GLM via `glm.sh` (outil commun `outils-communs/bin/glm.sh`, sur le `PATH`)
 (route Claude Code vers l'API z.ai : le modèle *actif* est GLM, quel que soit
 l'alias `sonnet`/`opus` affiché). Vérifier quel modèle tourne avant de signer.
 
