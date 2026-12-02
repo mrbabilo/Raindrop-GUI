@@ -19,26 +19,22 @@ spec et les plans (`docs/superpowers/`) ; ce fichier n'en est que la carte.
   vérifie ; découpé le 2026-09-24, le fichier unique touchait le plafond).
 
 **Avant de toucher au nettoyage, aux vues ou à l'API locale : lire
-`docs/DOMAINE.md`** (vocabulaire métier), **`docs/DESIGN.md`** (apparence) et la **spec**
+`docs/DOMAINE.md`** (vocabulaire métier), **`docs/DESIGN.md`** (apparence — fait foi,
+à lire avant de dessiner le moindre composant) et la **spec**
 (`docs/superpowers/specs/2026-09-15-raindrop-gui-design.md`), qui fait foi sur
 les décisions structurantes.
 
 ## Sources à consulter
 
-- `docs/superpowers/specs/2026-09-15-raindrop-gui-design.md` — la spec. Les
+- la spec (`docs/superpowers/specs/2026-09-15-raindrop-gui-design.md`) : les
   corrections contraignantes (§3) l'emportent sur toute implémentation.
 - `docs/superpowers/plans/` — plans d'implémentation (3 plans séquentiels :
   sidecar → front React → shell Tauri). Chaque plan est autosuffisant.
-- `docs/DOMAINE.md` — vocabulaire métier Raindrop + catégories d'analyse.
-- `docs/DESIGN.md` — **la direction visuelle : fait foi sur l'apparence.** À
-  lire avant de dessiner le moindre composant du front (symbolique des
-  couleurs, signalétique de collection, états, densités, règles).
-- `docs/SOURCES.md` — la carte de tout ce qui vit **hors** du dépôt (MCP kud
-  épinglé — **archivé upstream**, son candidat de reprise évalué spec §10.1,
-  API Raindrop, SDK/hono/zod). Registre des sources :
-  `tools/sources_registry.py` (données) ; veille par
-  `python3 tools/check_sources.py` (`--report` / `--update` / `--offline`,
-  baseline `.sources-baseline.json`) — changelogs et bugs corrigés en amont.
+- `docs/SOURCES.md` — la carte de ce qui vit **hors** du dépôt (MCP kud épinglé,
+  **archivé upstream**, candidat de reprise : spec §10.1 ; API Raindrop,
+  SDK/hono/zod). Registre : `tools/sources_registry.py` ; veille :
+  `python3 tools/check_sources.py` (`--report`/`--update`/`--offline`,
+  baseline `.sources-baseline.json`).
 - `docs/ROADMAP.md` — ce qu'il reste à faire. ⚠️ Vérifier `git log` avant de
   croire une case « à faire ».
 - `docs/agents/` — le détail des pièges, par sujet (index :
@@ -159,40 +155,28 @@ Règles en une ligne ; le détail (mesures, incidents, pourquoi) est dans
 
 Travailler sur `main`. **Pousser uniquement quand l'utilisateur le demande.**
 
-Terminer les messages de commit par un trailer nommant le **modèle qui a
-réellement écrit le commit** — jamais un nom figé :
+Trailer de commit : le **modèle qui a réellement écrit** — jamais un nom figé —
+Claude : `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>` (ou Sonnet 5,
+Haiku 4.5… selon le modèle actif) ; GLM : `Co-Authored-By: GLM 5.3 <noreply@z.ai>`.
 
-- Claude : `Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>`
-  (ou `Claude Sonnet 5`, `Claude Haiku 4.5`… selon le modèle actif).
-- GLM : `Co-Authored-By: GLM 5.3 <noreply@z.ai>`.
-
-⚠️ Ce dépôt est travaillé avec **plusieurs modèles**, dont GLM via `glm.sh` (outil commun `outils-communs/bin/glm.sh`, sur le `PATH`)
-(route Claude Code vers l'API z.ai : le modèle *actif* est GLM, quel que soit
-l'alias `sonnet`/`opus` affiché). Vérifier quel modèle tourne avant de signer.
+⚠️ Dépôt travaillé avec **plusieurs modèles**, dont GLM via `glm.sh` (outil commun
+`outils-communs/bin/glm.sh`, sur le `PATH`, route Claude Code vers l'API z.ai) :
+le modèle *actif* est GLM quel que soit l'alias `sonnet`/`opus` affiché — vérifier
+avant de signer.
 
 
-## Mémoire agent (mise à jour : 2026-11-14)
+## Mémoire agent
 
-Contexte global, valable pour tous les projets de David :
-
-- OpenCode est l'agent principal : MCP globaux actifs — context7, deepwiki, chrome-devtools, notion, browse, crawl4ai (14 novembre 2026 : playwright désactivé, doublon de chrome-devtools et browse ; github désactivé, gh CLI connecté en remplacement). Claude Code : 4 MCP (caveman, chrome-devtools, leann-server, rea ; caveman-cloud retiré le 14 novembre 2026) et 12 plugins (plugin playwright désactivé). 25 skills globaux dans ~/.agents/skills (copie dans ~/.claude/skills ; usage dans ce projet : section « Skills à utiliser »). Les conventions de ce projet priment sur les skills génériques.
-- Préférences : travail en français ; recommandations vérifiées (installations, étoiles, réputation de la source, scans de sécurité) avant d'installer un outil ; jamais de secret en clair dans les fichiers de config (variables d'environnement uniquement, syntaxe {env:VAR}) ; diagnostic de la cause avant de corriger.
-- GitHub : compte mrbabilo. Clones locaux : /Volumes/BABILODONNEES/GitHub.
-- Mémoire complète : page Notion « Mémoire agent — OpenCode (David) » — https://app.notion.com/p/4149fa0959e381cd944dfe54e3838b9d
-
-### Ce projet
-- v0.1.0-pre.23. Tauri 2 (Rust, src-tauri/) + front React/TypeScript (Vite, Tailwind 4).
-- Tests : Vitest + @testing-library (unitaires), @playwright/test (UI, scripts test:ui:*).
-- Sidecar Node (Hono) intégrant @modelcontextprotocol/sdk et @kud/mcp-raindrop-io : l'app pilote Raindrop.io via MCP — ne pas casser ce contrat.
-- Scripts npm clés : dev, build:front, build:sidecar, tauri:build, test, typecheck.
+- GitHub : compte `mrbabilo` ; clones locaux : `/Volumes/BABILODONNEES/GitHub`.
+- Mémoire complète et préférences : page Notion « Mémoire agent — OpenCode (David) » — https://app.notion.com/p/4149fa0959e381cd944dfe54e3838b9d
 
 ## Skills à utiliser
 
-Noms des skills : OpenCode les lit dans `~/.agents/skills`. Claude Code les voit dans `~/.claude/skills`, sauf `brainstorming`, `writing-plans`, `test-driven-development` et `systematic-debugging`, qu'il appelle `superpowers:<nom>`. « Claude Code seul » marque un skill de plugin absent d'OpenCode. Les règles de ce fichier priment sur celles d'un skill.
+Skills : OpenCode les lit dans `~/.agents/skills`, Claude Code dans `~/.claude/skills` (`superpowers:<nom>` pour brainstorming, writing-plans, TDD, systematic-debugging ; « Claude Code seul » = absent d'OpenCode). Les règles de ce fichier priment.
 
 - Méthode : `brainstorming` avant une fonction nouvelle, `writing-plans` avant un chantier en plusieurs étapes, `systematic-debugging` avant de corriger un bug, `test-driven-development` pour le code couvert par des tests. La spec et les plans vivent dans `docs/superpowers/`.
 - `vercel-react-best-practices` : composants et hooks React du webview (`src/`).
-- `modern-web-guidance` : avant d'écrire ou de modifier le HTML ou le CSS du webview : `DISABLE_TELEMETRY=1 npx -y modern-web-guidance@latest search "<2 à 5 mots>"`, puis `retrieve "<id>"` (la variable coupe la télémétrie envoyée à Google). Pas pour les API `chrome.*`, le build ni les tests.
+- `modern-web-guidance` : avant d'écrire ou de modifier le HTML ou le CSS du webview : `DISABLE_TELEMETRY=1 npx -y modern-web-guidance@latest search "<2 à 5 mots>"`, puis `retrieve "<id>"` (la variable coupe la télémétrie envoyée à Google). Pas pour le Rust/Tauri, le sidecar, le build ni les tests.
 - `browser-testing-with-devtools` : vérifier l'interface servie par Vite dans un navigateur (console, DOM, réseau).
 - `accessibility` : clavier, signalétique et lecteur d'écran.
 
