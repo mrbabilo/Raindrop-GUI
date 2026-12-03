@@ -168,7 +168,7 @@ avant de signer.
 ## Mémoire agent
 
 - GitHub : compte `mrbabilo` ; clones locaux : `/Volumes/BABILODONNEES/GitHub`.
-- Mémoire complète et préférences : page Notion « Mémoire agent — OpenCode (David) » — https://app.notion.com/p/4149fa0959e381cd944dfe54e3838b9d
+- Mémoire complète et préférences : coffre babilObrain (`Projets/Raindrop-GUI.md`, `SavoirIA/`, préférences `Notion/preferences-de-travail-avec-lagent.md`)
 
 ## Skills à utiliser
 
