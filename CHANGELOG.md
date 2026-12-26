@@ -5,6 +5,19 @@ versionnement [SemVer](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+### Sécurité
+
+- **vite 7.3.6 → 7.3.8** (reste en 7, sans passer à vite 8) : corrige
+  GHSA-p4f5-76q4-ffq7, critique, inscrite au catalogue KEV de la CISA —
+  exécution de code à distance par un serveur de développement exposé au
+  réseau — et GHSA-rq7h-c2jc-7f22 (fichiers hors `server.fs.allow`).
+- **@modelcontextprotocol/sdk 1.30.0 → 1.32.3** (plancher `^1.32.3`) : corrige
+  4 failles hautes et 2 moyennes (taille des requêtes, sessions des tâches,
+  OAuth, jetons d'une autre audience). `@kud/mcp-raindrop-io` 1.3.1 partage
+  la même copie.
+- Repérées par Saarbar (SBOM local du 2026-12-26). `build:app` vert :
+  1 283 tests, typecheck, cliquet.
+
 ### Ajouté
 
 - La fiche d’un signet affiche maintenant sa nature avec son pictogramme et
